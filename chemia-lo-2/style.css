@@ -1,0 +1,1140 @@
+:root {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --muted: #5d6661;
+  --line: #e3e0d8;
+  --accent: #1f6f5c;
+  --accent-text: #ffffff;
+  --accent-soft: #e4f0ec;
+  --good: #1d7a46;
+  --good-soft: #e6f4ea;
+  --bad: #b3372e;
+  --bad-soft: #fbe9e7;
+}
+
+/* Dark colours: when the device asks for them and the reader has not chosen
+   light, or when the reader has chosen dark. Keep the two blocks the same. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #151816;
+    --surface: #1d211f;
+    --text: #e8ebe8;
+    --muted: #9da7a1;
+    --line: #2e3531;
+    --accent: #6cc3ab;
+    --accent-text: #10201b;
+    --accent-soft: #1f302b;
+    --good: #6fcf97;
+    --good-soft: #1b3024;
+    --bad: #f0958c;
+    --bad-soft: #3a211f;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle .moon {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle .sun {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151816;
+  --surface: #1d211f;
+  --text: #e8ebe8;
+  --muted: #9da7a1;
+  --line: #2e3531;
+  --accent: #6cc3ab;
+  --accent-text: #10201b;
+  --accent-soft: #1f302b;
+  --good: #6fcf97;
+  --good-soft: #1b3024;
+  --bad: #f0958c;
+  --bad-soft: #3a211f;
+}
+
+:root[data-theme="dark"] .theme-toggle .moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .sun {
+  display: block;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+body > header,
+body > nav,
+body > main {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Light/dark switch, top right of every page. Shows the mode it switches to. */
+.theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.theme-toggle .sun {
+  display: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Home page */
+
+header.book {
+  padding: 3rem 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+header.book h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.part {
+  margin-top: 2.5rem;
+}
+
+.part > h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.part-number {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-right: 0.6em;
+  padding: 0.05em 0.45em;
+  border-radius: 0.35em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0;
+}
+
+ol.chapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ol.chapters > li {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+ol.chapters h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+}
+
+ol.chapters h3 a {
+  text-decoration: none;
+}
+
+ol.chapters h3 a:hover,
+ol.chapters h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+ol.chapters p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.empty {
+  margin-top: 2rem;
+  color: var(--muted);
+}
+
+/* Chapter page */
+
+nav {
+  /* Leave room for the light/dark switch. */
+  padding: 1.5rem 3.5rem 0 0;
+  font-size: 0.95rem;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  text-decoration: underline;
+}
+
+header.chapter {
+  padding: 1.5rem 0 0.5rem;
+}
+
+header.chapter h1 {
+  margin: 0;
+  font-size: 1.85rem;
+}
+
+.part-name {
+  margin: 0 0 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.players {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+
+.player button {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.player button:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+/* Play triangle; becomes two bars while playing. */
+.player .icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.5rem 0 0.5rem 0.8rem;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.player.playing .icon {
+  width: 0.8rem;
+  height: 1rem;
+  border-width: 0 0.27rem;
+  border-color: currentColor;
+}
+
+.player input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.player .time {
+  min-width: 5.5em;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* The seek bar and time only matter once a recording has been started. */
+.player:not(.started) input[type="range"],
+.player:not(.started) .time {
+  display: none;
+}
+
+.summary {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* The summary's player: a small round button beside the heading. */
+.player.compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.player.compact .section-label {
+  margin: 0;
+}
+
+.player.compact button {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.player.compact .icon {
+  border-width: 0.36rem 0 0.36rem 0.58rem;
+  /* A triangle looks centred when nudged towards its point. */
+  margin-left: 0.12rem;
+}
+
+.player.compact.playing .icon {
+  width: 0.62rem;
+  height: 0.72rem;
+  margin-left: 0;
+  border-width: 0 0.2rem;
+}
+
+.player.compact .time {
+  min-width: 0;
+  text-align: left;
+}
+
+.player.compact input[type="range"] {
+  flex: 1 0 100%;
+}
+
+/* The word being read aloud. */
+.w.now {
+  border-radius: 0.2em;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 0.15em var(--accent-soft);
+  color: var(--accent);
+}
+
+.summary p {
+  margin: 0 0 1.1rem;
+}
+
+.summary h2:not(.section-label) {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.3rem;
+}
+
+.summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.summary strong {
+  font-weight: 650;
+}
+
+/* Link to the quiz, under the podcast button. */
+.quiz-link,
+.video-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.9rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.quiz-link:hover,
+.quiz-link:focus-visible,
+.video-link:hover,
+.video-link:focus-visible {
+  background: var(--accent-soft);
+}
+
+.quiz-link svg,
+.video-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Quiz page */
+
+.quiz-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#quiz {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.quiz-progress {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.quiz-question {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+}
+
+.quiz-question:focus,
+.quiz-result:focus,
+.quiz-score:focus {
+  outline: none;
+}
+
+.quiz-hint {
+  margin: -0.4rem 0 1rem;
+  color: var(--muted);
+}
+
+.quiz-answers {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quiz-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.quiz-answer input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.25rem 0 0;
+  accent-color: var(--accent);
+}
+
+.quiz-answer:has(input:checked) {
+  border-color: var(--accent);
+}
+
+.quiz-answer:has(input:focus-visible) {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.quiz-answer:has(input:disabled) {
+  cursor: default;
+}
+
+/* After checking: the right answers, and a wrong one that was picked.
+   Each has a mark as well as a colour. */
+.quiz-answer.correct {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.quiz-answer.wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.quiz-answer.correct::after,
+.quiz-answer.wrong::after {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.quiz-answer.correct::after {
+  content: "✓";
+  color: var(--good);
+}
+
+.quiz-answer.wrong::after {
+  content: "✗";
+  color: var(--bad);
+}
+
+.quiz-button {
+  justify-self: start;
+  min-height: 3rem;
+  margin-top: 0.6rem;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quiz-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.quiz-button:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.quiz-result {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid var(--good);
+  border-radius: 0.5rem;
+  background: var(--good-soft);
+}
+
+.quiz-result.missed {
+  border-left-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.quiz-verdict {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+.quiz-explanation > :first-child {
+  margin-top: 0;
+}
+
+.quiz-explanation > :last-child {
+  margin-bottom: 0;
+}
+
+.quiz-explanation p {
+  margin: 0.5em 0;
+}
+
+/* A worked solution reads down the left edge, like on paper. */
+.quiz-explanation math[display="block"] {
+  text-align: left;
+  margin: 0.45em 0 0.45em 1em;
+}
+
+.quiz-score {
+  padding: 1.5rem 0 0.5rem;
+  text-align: center;
+}
+
+.quiz-score-label {
+  margin: 0;
+  color: var(--muted);
+}
+
+.quiz-score-number {
+  margin: 0.2rem 0 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-score ~ .quiz-button {
+  display: block;
+  margin: 1rem auto 0;
+}
+
+.quiz-back {
+  display: block;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+/* Video page: slides that follow the narration. Sizes inside the stage are
+   in cqw (hundredths of the stage's width), so a slide looks the same at
+   any size, like a frame of a video. */
+
+body > main.video-page {
+  max-width: 56rem;
+}
+
+.video {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.video:not(.ready) {
+  display: none;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%),
+    var(--surface);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3cqw;
+  padding: 5cqw 7cqw;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.2cqw);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.slide.current {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.slide h2 {
+  margin: 0;
+  font-size: 4.4cqw;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.slide-icon {
+  position: absolute;
+  top: 3.5cqw;
+  right: 5cqw;
+  font-size: 7cqw;
+  line-height: 1;
+}
+
+.slide.has-icon h2 {
+  padding-right: 10cqw;
+}
+
+/* Opening and closing slides: only a title. */
+.slide.kind-title {
+  align-items: center;
+  text-align: center;
+}
+
+.slide.kind-title h2 {
+  padding: 0;
+  font-size: 6.4cqw;
+  color: var(--text);
+}
+
+.slide.kind-title .slide-icon {
+  position: static;
+  font-size: 13cqw;
+}
+
+.slide-text {
+  margin: 0;
+  padding-left: 3cqw;
+  border-left: 0.7cqw solid var(--accent);
+  font-size: 3.7cqw;
+  line-height: 1.4;
+}
+
+.slide-text strong,
+.slide li strong,
+.flow-box strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.slide ul {
+  display: grid;
+  gap: 1.5cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slide li {
+  padding: 1.3cqw 2.4cqw;
+  border-radius: 1.4cqw;
+  background: var(--bg);
+  border: 0.15cqw solid var(--line);
+  font-size: 3.3cqw;
+  line-height: 1.3;
+}
+
+.slide.dense {
+  gap: 2cqw;
+}
+
+.slide.dense h2 {
+  font-size: 3.8cqw;
+}
+
+.slide.dense li {
+  padding: 0.9cqw 2cqw;
+  font-size: 2.8cqw;
+}
+
+.slide.dense ul {
+  gap: 1cqw;
+}
+
+.slide-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4cqw;
+  align-items: start;
+}
+
+.slide-compare h3 {
+  margin: 0 0 1.6cqw;
+  padding-bottom: 1cqw;
+  border-bottom: 0.4cqw solid var(--accent);
+  font-size: 3.2cqw;
+  line-height: 1.2;
+}
+
+.slide-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+}
+
+.flow-stage {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.flow-box {
+  padding: 2cqw 2.6cqw;
+  border-radius: 1.6cqw;
+  border: 0.3cqw solid var(--accent);
+  background: var(--bg);
+  font-size: 3.2cqw;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.flow-arrow,
+.flow-plus {
+  font-size: 4.4cqw;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* An item that appears when the narrator gets to it. */
+.slide [data-at] {
+  opacity: 0;
+  transform: translateY(1cqw);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.slide [data-at].shown {
+  opacity: 1;
+  transform: none;
+}
+
+.big-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 6cqw;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.big-play span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.big-play span::before {
+  content: "";
+  margin-left: 0.8cqw;
+  border-style: solid;
+  border-width: 2.2cqw 0 2.2cqw 3.6cqw;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.big-play:focus-visible span {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 3px;
+}
+
+.video.started .big-play {
+  display: none;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.4em;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.video.captions-off .caption {
+  display: none;
+}
+
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.video-controls button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.video-controls button:hover {
+  color: var(--text);
+}
+
+.video-controls button:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.video-controls svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.video-controls .play {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.video-controls .play:hover {
+  color: var(--accent-text);
+}
+
+.video-controls .play .icon {
+  width: 0;
+  height: 0;
+  margin-left: 0.15rem;
+  border-style: solid;
+  border-width: 0.45rem 0 0.45rem 0.72rem;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.video.playing .play .icon {
+  width: 0.75rem;
+  height: 0.9rem;
+  margin-left: 0;
+  border-width: 0 0.25rem;
+  border-color: currentColor;
+}
+
+.video-controls input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.video-controls .time {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.video-controls .captions[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.video:fullscreen {
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+/* Fill the screen without cutting the slide off: as wide as the height
+   left over for it allows. */
+.video:fullscreen .stage {
+  width: min(100%, (100vh - 8.5rem) * 16 / 9);
+  margin: 0 auto;
+}
+
+.video:fullscreen .caption {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 30rem) {
+  .video-controls .time {
+    display: none;
+  }
+
+  .video-controls {
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide.current,
+  .slide [data-at] {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Formulas (MathML) and tables */
+math {
+  font-size: 1.05em;
+}
+
+math[display="block"] {
+  margin: 0.6em 0;
+}
+
+.math-error {
+  color: #b3261e;
+}
+
+.summary table {
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+.summary th,
+.summary td {
+  border: 1px solid currentColor;
+  padding: 0.3em 0.7em;
+  text-align: left;
+}
+
+/* Video: the lines of a calculation, one under another. */
+.slide.kind-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2cqw;
+  font-size: 3cqw;
+}
+
+.slide.kind-steps li {
+  margin: 0;
+  padding: 0;
+}
+
+.slide.kind-steps.dense ol {
+  gap: 1.5cqw;
+  font-size: 2.5cqw;
+}
+
+/* The last line of a calculation is its result. */
+.slide.kind-steps li:last-child {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Video: a cross scheme. Two values on the left meet in the middle and
+   give two on the right, along crossing arrows. */
+.slide-cross {
+  display: grid;
+  grid-template-columns: auto 9cqw auto 9cqw auto;
+  align-items: stretch;
+  justify-content: center;
+  font-size: 3cqw;
+}
+
+.cross-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9cqw;
+}
+
+.cross-box {
+  padding: 1cqw 1.8cqw;
+  border: 0.25cqw solid var(--line);
+  border-radius: 1.2cqw;
+  background: var(--surface);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cross-box.middle {
+  align-self: center;
+  font-weight: 700;
+}
+
+.cross-arrows {
+  width: 100%;
+  height: 100%;
+}
+
+.cross-arrows path {
+  fill: none;
+  stroke-width: 0.45cqw;
+  vector-effect: non-scaling-stroke;
+}
+
+.cross-arrows .down {
+  stroke: #1b9aa0;
+}
+
+.cross-arrows .up {
+  stroke: #e08a2c;
+}
+
+.cross-arrows .down.head {
+  fill: #1b9aa0;
+}
+
+.cross-arrows .up.head {
+  fill: #e08a2c;
+}
+
+.cross-box.upper {
+  border-color: #1b9aa0;
+}
+
+.cross-box.lower {
+  border-color: #e08a2c;
+}
+
+.cross-side:last-child .cross-box.upper {
+  border-color: #e08a2c;
+}
+
+.cross-side:last-child .cross-box.lower {
+  border-color: #1b9aa0;
+}
