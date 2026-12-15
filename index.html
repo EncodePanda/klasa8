@@ -97,17 +97,17 @@ header p {
 
 /* The shelf: books standing on a wooden board fixed to the wall. */
 .shelf {
-  width: min(100%, 46rem);
+  width: min(100%, 60rem);
 }
 
 .books {
   list-style: none;
   margin: 0;
-  padding: 0 clamp(1rem, 6vw, 3.5rem);
+  padding: 0 clamp(0.75rem, 4vw, 3rem);
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: clamp(1.25rem, 7vw, 4rem);
+  gap: clamp(1rem, 4vw, 3rem);
 }
 
 .books li {
@@ -154,6 +154,8 @@ header p {
   position: relative;
   display: block;
   aspect-ratio: 5 / 7;
+  /* The text on the cover is sized from the book's own width. */
+  container-type: inline-size;
   color: #fff;
   text-decoration: none;
   border-radius: 0.25rem 0.6rem 0.6rem 0.25rem;
@@ -198,7 +200,7 @@ header p {
 }
 
 .level {
-  font-size: clamp(0.6rem, 1.9vw, 0.8rem);
+  font-size: clamp(0.5rem, 4.7cqw, 0.8rem);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -219,7 +221,7 @@ header p {
 }
 
 .title {
-  font-size: clamp(1.15rem, 4.6vw, 1.9rem);
+  font-size: clamp(0.8rem, 11cqw, 1.9rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -246,6 +248,47 @@ header p {
   --cover: linear-gradient(160deg, #4b63c9 0%, #35459d 55%, #232d70 100%);
   --spine: #1b2259;
   --ink: #ffb26b;
+}
+
+.geography {
+  --cover: linear-gradient(160deg, #c8553d 0%, #9c3a2a 55%, #6e261c 100%);
+  --spine: #561c14;
+  --ink: #ffd97a;
+}
+
+/* On a narrow screen the books stand two to a row, and each one brings its
+   own piece of the board; the pieces of a row join into one shelf. */
+@media (max-width: 36rem) {
+  .books {
+    --gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 2.25rem 0;
+    padding: 0;
+  }
+
+  .books li {
+    position: relative;
+    flex: 0 0 calc(50% - var(--gap));
+    margin: 0 calc(var(--gap) / 2);
+    padding-bottom: 1.1rem;
+  }
+
+  .books li::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--gap) / -2);
+    right: calc(var(--gap) / -2);
+    bottom: 0;
+    height: 1.1rem;
+    background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood) 45%, var(--wood-dark) 100%);
+    box-shadow:
+      0 0.15rem 0 var(--wood-edge),
+      0 1.2rem 1.4rem -0.6rem var(--shadow);
+  }
+
+  .board {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -309,6 +352,27 @@ header p {
 </svg>
 </span>
 <span class="title">Biologia kl. 8</span>
+</span>
+</a>
+</li>
+<li>
+<a class="book geography" href="geografia-szp-8/">
+<span class="cover">
+<span class="level">Szkoła podstawowa</span>
+<span class="art" aria-hidden="true">
+<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- A globe on its stand, and a map pin. -->
+<circle cx="54" cy="58" r="34" stroke="#fff" stroke-width="4"/>
+<g stroke="#fff" stroke-width="3" opacity="0.85">
+<ellipse cx="54" cy="58" rx="14" ry="34"/>
+<path d="M20 58h68M26 40c17 6 39 6 56 0M26 76c17-6 39-6 56 0"/>
+</g>
+<path d="M54 92v12M38 106h32" stroke="#fff" stroke-width="4"/>
+<path d="M98 12a11 11 0 0 1 11 11c0 9-11 20-11 20s-11-11-11-20a11 11 0 0 1 11-11z" fill="#ffd97a"/>
+<circle cx="98" cy="23" r="4" fill="#9c3a2a"/>
+</svg>
+</span>
+<span class="title">Geografia kl. 8</span>
 </span>
 </a>
 </li>
