@@ -250,6 +250,12 @@ header p {
   --ink: #ffb26b;
 }
 
+.chemistry-primary {
+  --cover: linear-gradient(160deg, #8a55c4 0%, #6a3a9e 55%, #48256f 100%);
+  --spine: #371b57;
+  --ink: #ffd97a;
+}
+
 .geography {
   --cover: linear-gradient(160deg, #c8553d 0%, #9c3a2a 55%, #6e261c 100%);
   --spine: #561c14;
@@ -258,7 +264,7 @@ header p {
 
 /* On a narrow screen the books stand two to a row, and each one brings its
    own piece of the board; the pieces of a row join into one shelf. */
-@media (max-width: 36rem) {
+@media (max-width: 44rem) {
   .books {
     --gap: 1.5rem;
     flex-wrap: wrap;
@@ -373,6 +379,25 @@ header p {
 </svg>
 </span>
 <span class="title">Geografia kl. 8</span>
+</span>
+</a>
+</li>
+<li>
+<a class="book chemistry-primary" href="chemia-szp-8/">
+<span class="cover">
+<span class="level">Szkoła podstawowa</span>
+<span class="art" aria-hidden="true">
+<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Two test tubes in a rack, one with a drop falling into it. -->
+<path d="M34 30h20M38 30v52a6 6 0 0 0 12 0V30" stroke="#fff" stroke-width="4"/>
+<path d="M40 58h8v24a4 4 0 0 1-8 0z" fill="#ffd97a"/>
+<path d="M66 30h20M70 30v52a6 6 0 0 0 12 0V30" stroke="#fff" stroke-width="4"/>
+<path d="M72 68h8v14a4 4 0 0 1-8 0z" fill="#fff" opacity="0.9"/>
+<path d="M76 8c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="#ffd97a"/>
+<path d="M22 46h76M28 46v58M92 46v58M18 104h84" stroke="#fff" stroke-width="3" opacity="0.85"/>
+</svg>
+</span>
+<span class="title">Chemia kl. 8</span>
 </span>
 </a>
 </li>
